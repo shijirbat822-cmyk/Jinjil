@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Шинэ жилийн бэлгийн портал</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #f5d07a;
+      --gold-deep: #c99a3b;
+      --pine: #062118;
+      --pine-mid: #0d382a;
+      --berry: #4a1223;
+      --cream: #fcf8ef;
+      --muted: #c8d3cd;
+      --rose: #f6b7c8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(245, 208, 122, 0.14), transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(168, 32, 62, 0.28), transparent 45%),
+        linear-gradient(155deg, #03120d 0%, var(--pine) 45%, #09261d 75%, #1d0911 100%);
+      color: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 58px 18px 28px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .garland {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 36px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      pointer-events: none;
+      z-index: 3;
+      border-top: 2px solid rgba(245, 208, 122, 0.28);
+    }
+
+    .bulb {
+      width: 9px;
+      height: 13px;
+      border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+      background: var(--gold);
+      box-shadow: 0 0 12px 3px rgba(245, 208, 122, 0.75);
+      margin-top: 2px;
+      animation: twinkle 2.4s infinite ease-in-out;
+    }
+
+    .bulb:nth-child(2n) {
+      background: #f43f5e;
+      box-shadow: 0 0 12px 3px rgba(244, 63, 94, 0.7);
+      animation-delay: 0.7s;
+    }
+
+    .bulb:nth-child(3n) {
+      background: #fef3c7;
+      box-shadow: 0 0 12px 3px rgba(254, 243, 199, 0.8);
+      animation-delay: 1.3s;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.95; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.88); }
+    }
+
+    .sound-controls {
+      position: fixed;
+      top: 42px;
+      right: 14px;
+      z-index: 6;
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: rgba(6, 33, 24, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--gold);
+      border: 1px solid rgba(245, 208, 122, 0.42);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .icon-btn:hover { background: rgba(13, 56, 42, 0.9); }
+    .icon-btn:active { transform: scale(0.95); }
+
+    .santa-track {
+      position: fixed;
+      top: 52px;
+      left: 0;
+      width: 100%;
+      height: 85px;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .santa-sleigh {
+      position: absolute;
+      top: 10px;
+      left: -240px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 2rem;
+      filter: drop-shadow(0 6px 14px rgba(245, 208, 122, 0.45));
+      pointer-events: auto;
+      cursor: pointer;
+      animation: flySanta 18s linear infinite;
+      white-space: nowrap;
+    }
+
+    .santa-sleigh .ho-bubble {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #14110b;
+      background: var(--gold);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-left: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      animation: bob 1.2s ease-in-out infinite;
+    }
+
+    @keyframes flySanta {
+      0%   { transform: translateX(-260px) translateY(10px) rotate(-2deg); }
+      25%  { transform: translateX(28vw) translateY(-6px) rotate(1deg); }
+      50%  { transform: translateX(55vw) translateY(12px) rotate(-1deg); }
+      75%  { transform: translateX(85vw) translateY(-4px) rotate(2deg); }
+      100% { transform: translateX(calc(100vw + 260px)) translateY(8px) rotate(-2deg); }
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    #snow {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .container {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      max-width: 510px;
+      background: linear-gradient(160deg, rgba(14, 46, 35, 0.64), rgba(18, 12, 18, 0.7));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(245, 208, 122, 0.32);
+      border-radius: 28px;
+      padding: 32px 24px 26px;
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      background: rgba(245, 208, 122, 0.1);
+      border: 1px solid rgba(245, 208, 122, 0.38);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      background: linear-gradient(90deg, #fff6db, var(--gold), #f4c878);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .time-box {
+      background: rgba(4, 18, 13, 0.58);
+      border: 1px solid rgba(245, 208, 122, 0.22);
+      border-radius: 16px;
+      padding: 12px 4px;
+      box-shadow: inset 0 1px 10px rgba(245, 208, 122, 0.06);
+    }
+
+    .time-box span {
+      display: block;
+      font-family: "Playfair Display", serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+
+    .time-box label {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.66rem;
+      color: #a9b8b0;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(245, 208, 122, 0.35), transparent);
+      margin: 4px 0 20px;
+    }
+
+    .login-box, .admin-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      color: #dfd8c7;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: 1px solid rgba(245, 208, 122, 0.22);
+      background: rgba(4, 18, 13, 0.65);
+      color: var(--cream);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(245, 208, 122, 0.14);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: #f3e4c3;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 14px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(135deg, #f8dc93 0%, #d4a145 100%);
+      color: #14110b;
+      box-shadow: 0 8px 20px rgba(212, 161, 69, 0.28);
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .btn:hover { filter: brightness(1.06); }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--cream);
+      border: 1px solid rgba(245, 208, 122, 0.25);
+      box-shadow: none;
+    }
+
+    .btn-danger {
+      background: rgba(190, 24, 60, 0.28);
+      color: #fecdd3;
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      box-shadow: none;
+    }
+
+    .btn-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .error {
+      color: #fda4af;
+      font-size: 0.85rem;
+      min-height: 18px;
+      text-align: center;
+    }
+
+    .status-note {
+      font-size: 0.84rem;
+      color: #86efac;
+      min-height: 18px;
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    .portal, .admin-panel {
+      display: none;
+      margin-top: 8px;
+      text-align: left;
+    }
+
+    .lock-banner {
+      background: rgba(245, 208, 122, 0.1);
+      border: 1px solid rgba(245, 208, 122, 0.35);
+      color: #fce7ad;
+      border-radius: 16px;
+      padding: 16px;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      text-align: center;
+    }
+
+    .gift-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      margin: 14px auto 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .gift-emoji {
+      font-size: 4.5rem;
+      animation: float 2.2s ease-in-out infinite;
+      filter: drop-shadow(0 12px 22px rgba(245, 208, 122, 0.32));
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .gift-card {
+      display: none;
+      background: rgba(8, 30, 22, 0.72);
+      border: 1px solid rgba(245, 208, 122, 0.36);
+      border-radius: 20px;
+      padding: 22px;
+      margin-top: 12px;
+      line-height: 1.7;
+      animation: fadeIn 0.55s ease forwards;
+    }
+
+    .gift-card.vip {
+      background: linear-gradient(145deg, rgba(136, 19, 55, 0.45), rgba(30, 24, 15, 0.78));
+      border-color: rgba(246, 183, 200, 0.7);
+      box-shadow: 0 0 36px rgba(244, 114, 182, 0.22);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .gift-card h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 1.35rem;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .gift-card.vip h2 { color: #fde2e9; }
+
+    .gift-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(245, 208, 122, 0.14);
+      color: var(--gold);
+      border: 1px solid rgba(245, 208, 122, 0.28);
+      margin-bottom: 12px;
+    }
+
+    .gift-card.vip .gift-tag {
+      background: rgba(246, 183, 200, 0.18);
+      color: #ffe4ec;
+      border-color: rgba(246, 183, 200, 0.42);
+    }
+
+    .gift-link {
+      display: inline-block;
+      margin-top: 14px;
+      color: var(--gold);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .admin-box {
+      background: rgba(4, 18, 13, 0.62);
+      border: 1px solid rgba(245, 208, 122, 0.22);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .admin-warning {
+      font-size: 0.78rem;
+      color: #fce7ad;
+      background: rgba(245, 208, 122, 0.1);
+      border: 1px solid rgba(245, 208, 122, 0.25);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .json-output {
+      width: 100%;
+      min-height: 110px;
+      margin-top: 10px;
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 0.76rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: rgba(2, 10, 7, 0.9);
+      color: #f5d07a;
+      border: 1px solid rgba(245, 208, 122, 0.25);
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="garland" aria-hidden="true">
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+  </div>
+
+  <div class="sound-controls">
+    <button class="icon-btn" id="hoHoBtn" type="button" title="Сантагийн инээд сонсох">🎅 Хо-хо!</button>
+    <button class="icon-btn" id="musicToggleBtn" type="button" aria-pressed="false">🔇 Ая асаах</button>
+  </div>
+
+  <div class="santa-track" aria-hidden="true">
+    <div class="santa-sleigh" id="santaSleigh" title="Дарж Хо-хо сонсоорой">
+      <span>🦌🦌🛷🎅</span>
+      <span class="ho-bubble">Ho Ho Ho!</span>
+    </div>
+  </div>
+
+  <canvas id="snow"></canvas>
+
+  <main class="container">
+    <div class="badge">🎄 2026 → 2027 🎄</div>
+    <h1>Шинэ жилийн бэлэг</h1>
+    <p class="subtitle">Өөрийн нэвтрэх нэр, нууц кодоор орж баярын бэлгээ хүлээн аваарай</p>
+
+    <section class="countdown" id="countdown">
+      <div class="time-box"><span id="days">00</span><label>Өдөр</label></div>
+      <div class="time-box"><span id="hours">00</span><label>Цаг</label></div>
+      <div class="time-box"><span id="minutes">00</span><label>Мин</label></div>
+      <div class="time-box"><span id="seconds">00</span><label>Сек</label></div>
+    </section>
+
+    <div class="divider"></div>
+
+    <form class="login-box" id="loginForm">
+      <div class="field">
+        <label for="username">Нэвтрэх нэр</label>
+        <input id="username" type="text" placeholder="жишээ: zaya, khulan" autocomplete="username" required />
+      </div>
+      <div class="field">
+        <label for="code">Нууц код</label>
+        <input id="code" type="password" placeholder="4 оронтой код" required />
+      </div>
+      <div class="error" id="errorMsg"></div>
+      <button class="btn" type="submit">Нэвтрэх ✨</button>
+    </form>
+
+    <section class="portal" id="portal">
+      <p id="welcomeText" style="font-weight: 600; color: var(--gold); margin-bottom: 12px; text-align: center;"></p>
+
+      <div class="lock-banner" id="lockBanner">
+        🔒 Countdown дуусаагүй байна.<br><strong>2027.01.01 00:00</strong> цагт таны бэлэг автоматаар нээгдэнэ.
+      </div>
+
+      <div id="giftArea" style="display: none;">
+        <button class="gift-btn" id="openGiftBtn" type="button">
+          <span class="gift-emoji">🎁</span>
+          <span style="font-size: 0.9rem; color: var(--gold); margin-top: 6px;">Дарж бэлгээ задлаарай ✨</span>
+        </button>
+
+        <article class="gift-card" id="giftCard">
+          <span class="gift-tag" id="giftType"></span>
+          <h2 id="giftTitle"></h2>
+          <p id="giftMessage"></p>
+          <a class="gift-link" id="giftLink" href="#" target="_blank" rel="noopener" style="display: none;">Бэлгийн холбоос нээх →</a>
+        </article>
+      </div>
+
+      <button class="btn btn-secondary" id="portalLogoutBtn" type="button" style="margin-top: 16px;">Гарах</button>
+    </section>
+
+    <section class="admin-panel" id="adminPanel">
+      <div class="admin-box">
+        <h2 style="font-size: 1.1rem; color: var(--gold); margin-bottom: 8px;">🛠️ Admin Panel</h2>
+        <div class="admin-warning">
+          GitHub Pages дээрх өөрчлөлт энэ төхөөрөмжийн браузерт (<code>localStorage</code>) хадгалагдана. Бусдад харагдуулах бол <strong>JSON хуулах</strong> дарж код доторх <code>DEFAULT_USERS</code>-ийг шинэчилнэ үү.
+        </div>
+
+        <div class="field" style="margin-bottom: 10px;">
+          <label for="adminUserSelect">Хэрэглэгч сонгох (эсвэл шинээр нэмэх)</label>
+          <select id="adminUserSelect"></select>
+        </div>
+
+        <form class="admin-form" id="adminForm">
+          <div class="row-2">
+            <div class="field">
+              <label for="editKey">Нэвтрэх нэр</label>
+              <input id="editKey" type="text" placeholder="жишээ: nomin" required />
+            </div>
+            <div class="field">
+              <label for="editCode">Нууц код</label>
+              <input id="editCode" type="text" placeholder="2711" required />
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="editTitle">Хүлээн авагч</label>
+              <input id="editTitle" type="text" placeholder="Даашка ахдаа" required />
+            </div>
+            <div class="field">
+              <label for="editType">Бэлгийн төрөл</label>
+              <input id="editType" type="text" placeholder="Ахын бэлэг" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="editMessage">Мэндчилгээ / Бэлгийн тайлбар</label>
+            <textarea id="editMessage" required></textarea>
+          </div>
+
+          <div class="field">
+            <label for="editLink">Холбоос (заавал биш)</label>
+            <input id="editLink" type="url" placeholder="https://..." />
+          </div>
+
+          <label class="checkbox-row">
+            <input id="editVip" type="checkbox" />
+            Онцгой / VIP бэлэг (Хулан маягийн дизайн)
+          </label>
+
+          <label class="checkbox-row">
+            <input id="previewUnlockToggle" type="checkbox" />
+            Countdown дуусахаас өмнө бэлгийг нээлттэй болгох (Preview)
+          </label>
+
+          <div class="btn-group">
+            <button class="btn" type="submit">Хадгалах</button>
+            <button class="btn btn-danger" id="deleteUserBtn" type="button">Устгах</button>
+          </div>
+
+          <div class="btn-group">
+            <button class="btn btn-secondary" id="exportJsonBtn" type="button">JSON хуулах</button>
+            <button class="btn btn-secondary" id="resetDefaultBtn" type="button">Анхны жагсаалт</button>
+          </div>
+
+          <textarea class="json-output" id="jsonOutput" readonly></textarea>
+          <div class="status-note" id="adminStatus"></div>
+        </form>
+
+        <button class="btn btn-secondary" id="adminLogoutBtn" type="button" style="margin-top: 12px;">Admin-аас гарах</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script>
+    const ADMIN_USER = "admin";
+    const ADMIN_CODE = "2027";
+    const STORAGE_USERS_KEY = "gift_portal_2027_users_v3";
+    const STORAGE_PREVIEW_KEY = "gift_portal_2027_preview_v1";
+    const TARGET_DATE = new Date("January 1, 2027 00:00:00").getTime();
+
+    const DEFAULT_USERS = {
+      zaya:    { code: "2701", vip: false, type: "Нөхөрлөлийн талархал", title: "Заяад", message: "2026 онд хамт байж, нөхөрлөж ирсэнд чин сэтгэлээсээ баярлалаа. 2027 он чамд инээд хөөр, бүтэмж дүүрэн байг!", link: "" },
+      aibo:    { code: "2702", vip: false, type: "Нөхөрлөлийн талархал", title: "Айбод", message: "Уулзах бүрд урам өгдөг, нөхөрлөж ирсэнд маш их баярлалаа. Шинэ ондоо зорьсон бүхнээ заавал биелүүлээрэй!", link: "" },
+      juju:    { code: "2703", vip: false, type: "Нөхөрлөлийн талархал", title: "Жүжүд", message: "Энэ жилийн гоё дурсамжуудын нэг нь чиний нөхөрлөл байлаа. Баярлалаа, 2027 онд улам олон сайхан мөч бүтээцгээе!", link: "" },
+      sukhee:  { code: "2704", vip: false, type: "Нөхөрлөлийн талархал", title: "Сүхээд", message: "Хүнд үед ч, гоё үед ч нөхөрлөж ирсэнд баярлалаа. 2027 онд эрч хүч, амжилт дүүрэн байгаарай!", link: "" },
+      suki:    { code: "2705", vip: false, type: "Нөхөрлөлийн талархал", title: "Сүкид", message: "Нөхөрлөж, хамтдаа инээж ирсэнд чин сэтгэлээсээ талархая. Шинэ онд аз жаргал, сайхан мэдээ олон ирэх болтугай!", link: "" },
+      namuun:  { code: "2706", vip: false, type: "Нөхөрлөлийн талархал", title: "Намуунд", message: "2026 онд найз шиг дулаахан хандаж, нөхөрлөж ирсэнд баярлалаа. 2027 онд амар амгалан, гэрэл гэгээ дүүрэн байгаарай!", link: "" },
+      erdem:   { code: "2707", vip: false, type: "Нөхөрлөлийн талархал", title: "Эрдэмд", message: "Яриа нийлж, нөхөрлөж ирсэнд баярлалаа. Шинэ ондоо сурлага, ажил, төслүүд чинь өөдрөг байх болтугай!", link: "" },
+      tuugy:   { code: "2708", vip: false, type: "Нөхөрлөлийн талархал", title: "Төөгийд", message: "Нөхөрлөж ирсэнд маш их баярлалаа, Төөгий! 2027 онд хамгийн гоё мөчүүд, шинэ боломжууд чамайг угтах болтугай.", link: "" },
+      daashka: { code: "2709", vip: false, type: "Ахын зүгээс", title: "Даашка ахдаа", message: "Ахын хувьд үргэлж үлгэр дуурайлал, түшиг тулгуур болж явдагт баярлалаа, ах аа. 2027 онд эрүүл энх, амар амгалан, арвин амжилт хүсье!", link: "" },
+      tugsuu:  { code: "2710", vip: false, type: "Дүүгийн зүгээс", title: "Төгсөө ахдаа", message: "Дүүгийн зүгээс чин сэтгэлийн шинэ оны мэнд хүргэе, ах аа. Үргэлж зөвлөж, дэмжиж явдагт чинь маш их баярлалаа — 2027 онд эрүүл энх, амар амгалан, аз жаргал дүүрэн байгаарай!", link: "" },
+      khulan:  { code: "2777", vip: true,  type: "Онцгой бэлэг ✨", title: "Хуланд", message: "2026 оны хамгийн дулаахан, гэгээлэг хэсгүүдийн нэг нь чамтай харилцаж, ойртож эхэлсэн явдал байлаа. Шинэ 2027 он чамд тайван өдрүүд, чин сэтгэлийн хүмүүс, сэтгэл ханамж дүүрэн мөчүүдийг авчрах болтугай ✨", link: "" }
+    };
+
+    let audioCtx = null;
+    let musicPlaying = false;
+    let melodyTimer = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playHoHoHo() {
+      const ctx = getAudioCtx();
+      const now = ctx.currentTime;
+      const bursts = [
+        { t: 0.0, f1: 230, f2: 165 },
+        { t: 0.28, f1: 245, f2: 155 },
+        { t: 0.56, f1: 220, f2: 135 }
+      ];
+
+      bursts.forEach(({ t, f1, f2 }) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(f1, now + t);
+        osc.frequency.exponentialRampToValueAtTime(f2, now + t + 0.19);
+
+        gain.gain.setValueAtTime(0.001, now + t);
+        gain.gain.exponentialRampToValueAtTime(0.16, now + t + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + t + 0.21);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + t);
+        osc.stop(now + t + 0.23);
+      });
+    }
+
+    const JINGLE_NOTES = [
+      [659.25, 0.3], [659.25, 0.3], [659.25, 0.6],
+      [659.25, 0.3], [659.25, 0.3], [659.25, 0.6],
+      [659.25, 0.3], [783.99, 0.3], [523.25, 0.45], [587.33, 0.15], [659.25, 0.9],
+      [698.46, 0.3], [698.46, 0.3], [698.46, 0.45], [698.46, 0.15],
+      [698.46, 0.3], [659.25, 0.3], [659.25, 0.3], [659.25, 0.3],
+      [659.25, 0.3], [587.33, 0.3], [587.33, 0.3], [659.25, 0.3], [587.33, 0.6], [783.99, 0.6]
+    ];
+
+    function scheduleMelody() {
+      if (!musicPlaying) return;
+      const ctx = getAudioCtx();
+      let offset = 0.08;
+
+      JINGLE_NOTES.forEach(([freq, dur]) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + offset);
+
+        gain.gain.setValueAtTime(0.001, ctx.currentTime + offset);
+        gain.gain.exponentialRampToValueAtTime(0.055, ctx.currentTime + offset + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + dur * 1.15);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + offset);
+        osc.stop(ctx.currentTime + offset + dur * 1.2);
+
+        offset += dur + 0.06;
+      });
+
+      melodyTimer = setTimeout(scheduleMelody, offset * 1000 + 600);
+    }
+
+    const musicToggleBtn = document.getElementById("musicToggleBtn");
+    musicToggleBtn.addEventListener("click", () => {
+      musicPlaying = !musicPlaying;
+      musicToggleBtn.setAttribute("aria-pressed", String(musicPlaying));
+      if (musicPlaying) {
+        musicToggleBtn.textContent = "🔊 Ая унтраах";
+        scheduleMelody();
+      } else {
+        musicToggleBtn.textContent = "🔇 Ая асаах";
+        clearTimeout(melodyTimer);
+      }
+    });
+
+    document.getElementById("hoHoBtn").addEventListener("click", playHoHoHo);
+    document.getElementById("santaSleigh").addEventListener("click", playHoHoHo);
+
+    function loadUsers() {
+      try {
+        const raw = localStorage.getItem(STORAGE_USERS_KEY);
+        return raw ? JSON.parse(raw) : structuredClone(DEFAULT_USERS);
+      } catch {
+        return structuredClone(DEFAULT_USERS);
+      }
+    }
+
+    let users = loadUsers();
+    let previewUnlock = localStorage.getItem(STORAGE_PREVIEW_KEY) === "true";
+    let currentUserKey = null;
+    let countdownFinished = false;
+
+    const loginForm = document.getElementById("loginForm");
+    const portal = document.getElementById("portal");
+    const adminPanel = document.getElementById("adminPanel");
+    const errorMsg = document.getElementById("errorMsg");
+    const welcomeText = document.getElementById("welcomeText");
+    const lockBanner = document.getElementById("lockBanner");
+    const giftArea = document.getElementById("giftArea");
+    const openGiftBtn = document.getElementById("openGiftBtn");
+    const giftCard = document.getElementById("giftCard");
+
+    const adminUserSelect = document.getElementById("adminUserSelect");
+    const adminForm = document.getElementById("adminForm");
+    const editKey = document.getElementById("editKey");
+    const editCode = document.getElementById("editCode");
+    const editTitle = document.getElementById("editTitle");
+    const editType = document.getElementById("editType");
+    const editMessage = document.getElementById("editMessage");
+    const editLink = document.getElementById("editLink");
+    const editVip = document.getElementById("editVip");
+    const previewUnlockToggle = document.getElementById("previewUnlockToggle");
+    const adminStatus = document.getElementById("adminStatus");
+    const jsonOutput = document.getElementById("jsonOutput");
+
+    function saveUsers() {
+      localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users));
+    }
+
+    function isUnlocked() {
+      return previewUnlock || countdownFinished;
+    }
+
+    function syncPortalState() {
+      if (!currentUserKey) return;
+      const unlocked = isUnlocked();
+      lockBanner.style.display = unlocked ? "none" : "block";
+      giftArea.style.display = unlocked ? "block" : "none";
+    }
+
+    function updateCountdown() {
+      const diff = TARGET_DATE - Date.now();
+      if (diff <= 0) {
+        countdownFinished = true;
+        document.getElementById("countdown").innerHTML =
+          '<div style="grid-column: span 4; font-family: Playfair Display, serif; font-size: 1.25rem; font-weight: 700; color: #f5d07a; padding: 12px;">🎆 2027 он гарлаа! Бэлгээ нээгээрэй 🎆</div>';
+        syncPortalState();
+        return;
+      }
+
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+
+      document.getElementById("days").textContent = String(d).padStart(2, "0");
+      document.getElementById("hours").textContent = String(h).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(m).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(s).padStart(2, "0");
+    }
+
+    function renderAdminSelect(selectedKey = "") {
+      const keys = Object.keys(users);
+      adminUserSelect.innerHTML =
+        '<option value="__new__">+ Шинэ хэрэглэгч нэмэх</option>' +
+        keys.map((k) => `<option value="${k}">${k} (${users[k].title})</option>`).join("");
+
+      const target = selectedKey || keys[0] || "__new__";
+      adminUserSelect.value = target;
+      fillAdminForm(target);
+    }
+
+    function fillAdminForm(key) {
+      adminStatus.textContent = "";
+      if (key === "__new__" || !users[key]) {
+        editKey.value = "";
+        editCode.value = "";
+        editTitle.value = "";
+        editType.value = "Нөхөрлөлийн талархал";
+        editMessage.value = "";
+        editLink.value = "";
+        editVip.checked = false;
+        return;
+      }
+      const u = users[key];
+      editKey.value = key;
+      editCode.value = u.code;
+      editTitle.value = u.title;
+      editType.value = u.type;
+      editMessage.value = u.message;
+      editLink.value = u.link || "";
+      editVip.checked = Boolean(u.vip);
+    }
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const userKey = document.getElementById("username").value.trim().toLowerCase();
+      const code = document.getElementById("code").value.trim();
+
+      if (userKey === ADMIN_USER && code === ADMIN_CODE) {
+        errorMsg.textContent = "";
+        loginForm.style.display = "none";
+        portal.style.display = "none";
+        adminPanel.style.display = "block";
+        previewUnlockToggle.checked = previewUnlock;
+        renderAdminSelect();
+        return;
+      }
+
+      const user = users[userKey];
+      if (!user || user.code !== code) {
+        errorMsg.textContent = "Нэвтрэх нэр эсвэл код буруу байна.";
+        return;
+      }
+
+      errorMsg.textContent = "";
+      currentUserKey = userKey;
+      welcomeText.textContent = user.vip ? `✨ Онцгой зочин, ${user.title}!` : `🎄 Сайн байна уу, ${user.title}!`;
+      giftCard.classList.toggle("vip", Boolean(user.vip));
+      document.getElementById("giftType").textContent = user.type;
+      document.getElementById("giftTitle").textContent = `${user.title} — 2027 оны бэлэг`;
+      document.getElementById("giftMessage").textContent = user.message;
+
+      const linkEl = document.getElementById("giftLink");
+      if (user.link) {
+        linkEl.href = user.link;
+        linkEl.style.display = "inline-block";
+      } else {
+        linkEl.style.display = "none";
+      }
+
+      giftCard.style.display = "none";
+      openGiftBtn.style.display = "flex";
+      loginForm.style.display = "none";
+      adminPanel.style.display = "none";
+      portal.style.display = "block";
+      syncPortalState();
+    });
+
+    openGiftBtn.addEventListener("click", () => {
+      openGiftBtn.style.display = "none";
+      giftCard.style.display = "block";
+      playHoHoHo();
+      const isVip = giftCard.classList.contains("vip");
+      confetti({
+        particleCount: isVip ? 180 : 110,
+        spread: isVip ? 95 : 78,
+        origin: { y: 0.6 },
+        colors: isVip
+          ? ["#f6b7c8", "#f5d07a", "#ffffff", "#e11d48"]
+          : ["#f5d07a", "#ffffff", "#10b981", "#e11d48"]
+      });
+    });
+
+    adminUserSelect.addEventListener("change", () => fillAdminForm(adminUserSelect.value));
+
+    adminForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const key = editKey.value.trim().toLowerCase().replace(/\s+/g, "");
+      if (!key) return;
+
+      users[key] = {
+        code: editCode.value.trim(),
+        title: editTitle.value.trim(),
+        type: editType.value.trim(),
+        message: editMessage.value.trim(),
+        link: editLink.value.trim(),
+        vip: editVip.checked
+      };
+      saveUsers();
+      renderAdminSelect(key);
+      adminStatus.textContent = `✓ "${key}" хадгалагдлаа.`;
+    });
+
+    document.getElementById("deleteUserBtn").addEventListener("click", () => {
+      const key = editKey.value.trim().toLowerCase();
+      if (!key || !users[key]) return;
+      delete users[key];
+      saveUsers();
+      renderAdminSelect();
+      adminStatus.textContent = `✓ "${key}" устгагдлаа.`;
+    });
+
+    previewUnlockToggle.addEventListener("change", () => {
+      previewUnlock = previewUnlockToggle.checked;
+      localStorage.setItem(STORAGE_PREVIEW_KEY, String(previewUnlock));
+      adminStatus.textContent = previewUnlock ? "Preview unlock асаалттай." : "Preview unlock унтарсан.";
+    });
+
+    document.getElementById("exportJsonBtn").addEventListener("click", async () => {
+      const text = JSON.stringify(users, null, 2);
+      jsonOutput.style.display = "block";
+      jsonOutput.value = text;
+      try {
+        await navigator.clipboard.writeText(text);
+        adminStatus.textContent = "✓ JSON хуулагдлаа.";
+      } catch {
+        adminStatus.textContent = "JSON доор гарч ирлээ — гараар хуулна уу.";
+      }
+    });
+
+    document.getElementById("resetDefaultBtn").addEventListener("click", () => {
+      users = structuredClone(DEFAULT_USERS);
+      saveUsers();
+      renderAdminSelect();
+      adminStatus.textContent = "✓ Анхны 11 хүний жагсаалт сэргээгдлээ.";
+    });
+
+    function logoutAll() {
+      currentUserKey = null;
+      loginForm.reset();
+      portal.style.display = "none";
+      adminPanel.style.display = "none";
+      loginForm.style.display = "flex";
+    }
+
+    document.getElementById("portalLogoutBtn").addEventListener("click", logoutAll);
+    document.getElementById("adminLogoutBtn").addEventListener("click", logoutAll);
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    const canvas = document.getElementById("snow");
+    const ctx = canvas.getContext("2d");
+    let w = (canvas.width = window.innerWidth);
+    let h = (canvas.height = window.innerHeight);
+    window.addEventListener("resize", () => {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    });
+
+    const flakes = Array.from({ length: 85 }, () => {
+      const r = Math.random() * 2.8 + 0.8;
+      return {
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r,
+        speed: r * 0.35 + 0.3,
+        drift: (Math.random() - 0.5) * 0.4,
+        alpha: Math.min(0.85, r * 0.25 + 0.25)
+      };
+    });
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, w, h);
+      for (const f of flakes) {
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(255, 250, 240, ${f.alpha})`;
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+
+        f.y += f.speed;
+        f.x += f.drift + Math.sin(f.y * 0.01) * 0.25;
+        if (f.y > h + 6) {
+          f.y = -6;
+          f.x = Math.random() * w;
+        }
+        if (f.x > w + 6) f.x = -6;
+        if (f.x < -6) f.x = w + 6;
+      }
+      requestAnimationFrame(drawSnow);
+    }
+    drawSnow();
+  </script>
+</body>
+</html>
